@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RiseUp – Your Future Starts Today</title>
+<meta name="description" content="Helping children and teenagers avoid crime, stay in school, and build a better future through awareness, motivation, and education.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1565C0;
+    --blue-light: #42A5F5;
+    --blue-pale: #E3F2FD;
+    --green: #2E7D32;
+    --green-light: #66BB6A;
+    --green-pale: #E8F5E9;
+    --yellow: #F9A825;
+    --orange: #EF6C00;
+    --red-soft: #E53935;
+    --purple: #6A1B9A;
+    --purple-light: #AB47BC;
+    --white: #FFFFFF;
+    --off-white: #F8FBFF;
+    --gray-100: #F1F5F9;
+    --gray-200: #E2E8F0;
+    --gray-500: #64748B;
+    --gray-700: #334155;
+    --gray-900: #0F172A;
+    --nav-h: 68px;
+    --radius: 20px;
+    --shadow: 0 4px 24px rgba(21,101,192,.12);
+    --shadow-lg: 0 12px 48px rgba(21,101,192,.18);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Nunito',sans-serif;background:var(--off-white);color:var(--gray-900);overflow-x:hidden}
+
+  /* ── NAV ── */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:999;
+    height:var(--nav-h);
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(12px);
+    border-bottom:2px solid var(--blue-pale);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 24px;
+    box-shadow:0 2px 16px rgba(21,101,192,.08);
+  }
+  .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .nav-logo .logo-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--green-light));display:flex;align-items:center;justify-content:center;font-size:22px}
+  .nav-logo span{font-family:'Baloo 2',cursive;font-weight:800;font-size:1.5rem;color:var(--blue)}
+  .nav-logo span em{color:var(--green-light);font-style:normal}
+
+  .nav-links{display:flex;gap:6px;list-style:none}
+  .nav-links a{
+    font-weight:700;font-size:.88rem;text-decoration:none;
+    padding:7px 14px;border-radius:50px;color:var(--gray-700);
+    transition:all .2s;letter-spacing:.01em;
+  }
+  .nav-links a:hover,.nav-links a.active{background:var(--blue);color:#fff}
+
+  .nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+  .nav-hamburger span{display:block;width:24px;height:2.5px;background:var(--blue);border-radius:4px;transition:all .3s}
+
+  @media(max-width:768px){
+    .nav-links{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:#fff;flex-direction:column;padding:16px;border-bottom:2px solid var(--blue-pale);box-shadow:var(--shadow)}
+    .nav-links.open{display:flex}
+    .nav-hamburger{display:flex}
+  }
+
+  /* ── PAGES ── */
+  .page{display:none;padding-top:var(--nav-h)}
+  .page.active{display:block}
+
+  /* ── HERO ── */
+  .hero{
+    min-height:calc(100vh - var(--nav-h));
+    background:linear-gradient(135deg,#0D47A1 0%,#1565C0 40%,#0097A7 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:60px 24px 40px;position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:6px 18px;border-radius:50px;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px;display:inline-block}
+  .hero h1{font-family:'Baloo 2',cursive;font-size:clamp(2rem,6vw,3.8rem);font-weight:800;color:#fff;line-height:1.15;max-width:800px;margin-bottom:16px}
+  .hero h1 .accent{color:#69F0AE}
+  .hero p{color:rgba(255,255,255,.85);font-size:clamp(1rem,2.5vw,1.2rem);max-width:560px;margin-bottom:36px;line-height:1.7}
+  .hero-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:56px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:50px;font-weight:700;font-size:1rem;text-decoration:none;transition:all .25s;cursor:pointer;border:none;font-family:'Nunito',sans-serif}
+  .btn-white{background:#fff;color:var(--blue)}
+  .btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  .btn-outline{background:transparent;border:2px solid rgba(255,255,255,.7);color:#fff}
+  .btn-outline:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
+  .btn-blue{background:var(--blue);color:#fff}
+  .btn-blue:hover{background:#0D47A1;transform:translateY(-2px);box-shadow:var(--shadow)}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-green:hover{background:#1B5E20;transform:translateY(-2px);box-shadow:var(--shadow)}
+
+  .hero-stats{display:flex;gap:32px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1}
+  .stat{text-align:center;color:#fff}
+  .stat strong{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:800;display:block}
+  .stat span{font-size:.85rem;opacity:.75}
+
+  /* ── WHY MATTERS ── */
+  .section{padding:80px 24px}
+  .section-inner{max-width:1100px;margin:0 auto}
+  .section-title{font-family:'Baloo 2',cursive;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;color:var(--gray-900);margin-bottom:12px}
+  .section-subtitle{color:var(--gray-500);font-size:1.05rem;max-width:560px;line-height:1.7;margin-bottom:48px}
+  .section-title .hi{color:var(--blue)}
+
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .card{background:#fff;border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .card-icon{font-size:2.8rem;margin-bottom:16px;display:block}
+  .card h3{font-family:'Baloo 2',cursive;font-size:1.3rem;font-weight:700;margin-bottom:10px}
+  .card p{color:var(--gray-500);line-height:1.7;font-size:.95rem}
+  .card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;border-radius:0 0 var(--radius) var(--radius)}
+  .card.blue::after{background:var(--blue)}
+  .card.green::after{background:var(--green)}
+  .card.yellow::after{background:var(--yellow)}
+  .card.orange::after{background:var(--orange)}
+
+  /* ── SLOGAN BAND ── */
+  .slogan-band{
+    background:linear-gradient(135deg,var(--green),#43A047);
+    padding:48px 24px;text-align:center;
+  }
+  .slogan-band h2{font-family:'Baloo 2',cursive;font-size:clamp(1.6rem,5vw,2.8rem);font-weight:800;color:#fff;margin-bottom:10px}
+  .slogan-band p{color:rgba(255,255,255,.85);font-size:1.1rem;max-width:520px;margin:0 auto}
+
+  /* ── QUOTES ── */
+  .quotes-section{background:var(--blue-pale);padding:80px 24px}
+  .quotes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+  .quote-card{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border-left:5px solid var(--blue)}
+  .quote-card .quote-text{font-size:1.05rem;color:var(--gray-700);line-height:1.7;font-style:italic;margin-bottom:16px}
+  .quote-card .quote-author{font-weight:700;color:var(--blue);font-size:.9rem}
+
+  /* ── LIFE ADVICE ── */
+  .advice-list{display:flex;flex-direction:column;gap:16px;max-width:700px}
+  .advice-item{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+  .advice-num{min-width:40px;height:40px;background:linear-gradient(135deg,var(--blue),var(--blue-light));border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:'Baloo 2',cursive}
+  .advice-item p{color:var(--gray-700);line-height:1.6;font-size:.97rem}
+  .advice-item strong{color:var(--gray-900)}
+
+  /* ── ILLUSTRATION PANELS ── */
+  .illus-panel{display:flex;align-items:center;gap:48px;margin-bottom:64px}
+  .illus-panel:nth-child(even){flex-direction:row-reverse}
+  .illus-text{flex:1}
+  .illus-text h2{font-family:'Baloo 2',cursive;font-size:clamp(1.5rem,3vw,2rem);font-weight:800;margin-bottom:14px;color:var(--gray-900)}
+  .illus-text p{color:var(--gray-500);line-height:1.8;margin-bottom:20px}
+  .illus-graphic{flex:1;min-height:280px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:6rem;box-shadow:var(--shadow-lg)}
+  .illus-graphic.blue-grad{background:linear-gradient(135deg,#E3F2FD,#BBDEFB)}
+  .illus-graphic.green-grad{background:linear-gradient(135deg,#E8F5E9,#C8E6C9)}
+  .illus-graphic.yellow-grad{background:linear-gradient(135deg,#FFFDE7,#FFF9C4)}
+  .illus-graphic.purple-grad{background:linear-gradient(135deg,#F3E5F5,#E1BEE7)}
+
+  @media(max-width:768px){
+    .illus-panel,.illus-panel:nth-child(even){flex-direction:column}
+    .illus-graphic{width:100%;min-height:200px}
+  }
+
+  /* ── AWARENESS ── */
+  .path-compare{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:48px 0}
+  @media(max-width:600px){.path-compare{grid-template-columns:1fr}}
+  .path-card{border-radius:var(--radius);padding:32px;text-align:center}
+  .path-card.bad{background:linear-gradient(135deg,#FFEBEE,#FFCDD2);border:2px solid #EF9A9A}
+  .path-card.good{background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border:2px solid #A5D6A7}
+  .path-card .path-icon{font-size:3.5rem;margin-bottom:16px}
+  .path-card h3{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:800;margin-bottom:12px}
+  .path-card.bad h3{color:var(--red-soft)}
+  .path-card.good h3{color:var(--green)}
+  .path-card ul{list-style:none;text-align:left}
+  .path-card ul li{padding:6px 0;color:var(--gray-700);font-size:.93rem;display:flex;align-items:center;gap:8px}
+  .path-card.bad ul li::before{content:'✗';color:var(--red-soft);font-weight:800}
+  .path-card.good ul li::before{content:'✓';color:var(--green);font-weight:800}
+
+  .story-card{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-bottom:20px;border-left:4px solid var(--yellow)}
+  .story-card .story-tag{background:var(--yellow);color:#fff;font-size:.75rem;font-weight:700;padding:3px 12px;border-radius:50px;display:inline-block;margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+  .story-card h4{font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:700;margin-bottom:8px}
+  .story-card p{color:var(--gray-500);font-size:.93rem;line-height:1.7}
+
+  /* ── KIDS ZONE ── */
+  .kids-zone{background:linear-gradient(135deg,#FFF8E1,#F3E5F5)}
+  .alphabet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:16px;margin:32px 0}
+  .alpha-card{background:#fff;border-radius:16px;padding:20px 12px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.08);transition:transform .2s}
+  .alpha-card:hover{transform:translateY(-4px) scale(1.04)}
+  .alpha-card .letter{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:800;color:var(--blue);line-height:1}
+  .alpha-card .animal{font-size:1.8rem;margin:4px 0}
+  .alpha-card .word{font-size:.75rem;color:var(--gray-500);font-weight:700}
+  .alpha-colors{--c0:#E53935;--c1:#E91E63;--c2:#9C27B0;--c3:#3F51B5;--c4:#2196F3;--c5:#00BCD4;--c6:#4CAF50;--c7:#8BC34A;--c8:#FFC107;--c9:#FF9800;--c10:#FF5722;--c11:#795548}
+
+  .pdf-downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:32px}
+  .pdf-card{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);text-align:center;transition:transform .2s}
+  .pdf-card:hover{transform:translateY(-4px)}
+  .pdf-card .pdf-icon{font-size:3rem;margin-bottom:12px}
+  .pdf-card h4{font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:700;margin-bottom:8px}
+  .pdf-card p{color:var(--gray-500);font-size:.85rem;margin-bottom:16px}
+
+  /* ── VIDEOS ── */
+  .videos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .video-embed{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#000;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative}
+  .video-placeholder{background:linear-gradient(135deg,#1a1a2e,#16213e);width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:12px;cursor:pointer}
+  .video-play-btn{width:64px;height:64px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;border:2px solid rgba(255,255,255,.3)}
+  .video-placeholder p{font-size:.88rem;opacity:.7}
+  .video-placeholder h4{font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:700}
+
+  /* ── CONTACT ── */
+  .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  @media(max-width:768px){.contact-wrap{grid-template-columns:1fr}}
+  .contact-form{background:#fff;border-radius:var(--radius);padding:36px;box-shadow:var(--shadow)}
+  .form-group{margin-bottom:20px}
+  .form-group label{display:block;font-weight:700;margin-bottom:6px;color:var(--gray-700);font-size:.93rem}
+  .form-group input,.form-group textarea,.form-group select{
+    width:100%;padding:12px 16px;border:2px solid var(--gray-200);border-radius:12px;font-family:'Nunito',sans-serif;font-size:1rem;color:var(--gray-900);transition:border-color .2s;outline:none;
+  }
+  .form-group input:focus,.form-group textarea:focus{border-color:var(--blue)}
+  .form-group textarea{min-height:120px;resize:vertical}
+  .social-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px}
+  .social-link{display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:50px;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .2s}
+  .social-link:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .sl-yt{background:#FF0000;color:#fff}
+  .sl-tt{background:#000;color:#fff}
+  .sl-fb{background:#1877F2;color:#fff}
+  .sl-ig{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
+
+  .contact-info{display:flex;flex-direction:column;gap:20px}
+  .ci-card{background:#fff;border-radius:16px;padding:20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:16px}
+  .ci-icon{font-size:1.8rem;min-width:44px;text-align:center}
+  .ci-card h4{font-weight:700;margin-bottom:4px;color:var(--gray-900)}
+  .ci-card p{color:var(--gray-500);font-size:.9rem}
+
+  /* ── FOOTER ── */
+  footer{background:var(--gray-900);color:#fff;padding:48px 24px 24px;text-align:center}
+  footer .footer-logo{font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:800;margin-bottom:12px;color:#fff}
+  footer .footer-logo em{color:#69F0AE;font-style:normal}
+  footer p{color:rgba(255,255,255,.5);font-size:.88rem;margin-bottom:24px}
+  footer .footer-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+  footer .footer-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.88rem;transition:color .2s}
+  footer .footer-links a:hover{color:#fff}
+  footer .copyright{color:rgba(255,255,255,.3);font-size:.82rem;border-top:1px solid rgba(255,255,255,.08);padding-top:20px}
+
+  /* ── PILLS / TAGS ── */
+  .chip{display:inline-block;background:var(--blue-pale);color:var(--blue);font-size:.8rem;font-weight:700;padding:4px 14px;border-radius:50px;margin:4px 4px 4px 0}
+  .chip.green{background:var(--green-pale);color:var(--green)}
+  .chip.yellow{background:#FFFDE7;color:#F57F17}
+  .chip.purple{background:#F3E5F5;color:var(--purple)}
+
+  /* ── TOAST ── */
+  #toast{
+    position:fixed;bottom:24px;right:24px;background:var(--green);color:#fff;
+    padding:14px 24px;border-radius:50px;font-weight:700;
+    transform:translateY(80px);opacity:0;transition:all .35s;z-index:9999;
+    box-shadow:var(--shadow-lg);
+  }
+  #toast.show{transform:translateY(0);opacity:1}
+
+  /* ── ANIMATE ── */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+  .fade-up{animation:fadeUp .7s ease both}
+  .fade-up-d1{animation-delay:.1s}
+  .fade-up-d2{animation-delay:.2s}
+  .fade-up-d3{animation-delay:.3s}
+  .fade-up-d4{animation-delay:.4s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .float{animation:float 3s ease-in-out infinite}
+
+  /* ── EDUCATION PAGE ── */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin:32px 0}
+  .skill-pill{background:#fff;border-radius:16px;padding:24px;box-shadow:var(--shadow);text-align:center;transition:transform .2s}
+  .skill-pill:hover{transform:translateY(-4px)}
+  .skill-pill .sp-icon{font-size:2.5rem;margin-bottom:10px}
+  .skill-pill h4{font-family:'Baloo 2',cursive;font-weight:700;font-size:1.05rem;color:var(--gray-900)}
+  .skill-pill p{font-size:.82rem;color:var(--gray-500);margin-top:4px}
+
+  .tips-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+  .tip{background:#fff;border-radius:16px;padding:20px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:flex-start}
+  .tip-dot{min-width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+
+  /* ── MOBILE EXTRAS ── */
+  @media(max-width:480px){
+    .hero-stats{gap:20px}
+    .stat strong{font-size:1.5rem}
+    .alphabet-grid{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <div class="logo-icon">🌟</div>
+    <span>Rise<em>Up</em></span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('home')" class="active" id="nav-home">🏠 Home</a></li>
+    <li><a href="#" onclick="showPage('education')" id="nav-education">📘 Education</a></li>
+    <li><a href="#" onclick="showPage('awareness')" id="nav-awareness">⚠️ Awareness</a></li>
+    <li><a href="#" onclick="showPage('kidszone')" id="nav-kidszone">🎨 Kids Zone</a></li>
+    <li><a href="#" onclick="showPage('videos')" id="nav-videos">🎥 Videos</a></li>
+    <li><a href="#" onclick="showPage('contact')" id="nav-contact">📩 Contact</a></li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div id="toast">✅ Message sent successfully!</div>
+
+<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<div id="page-home" class="page active">
+
+  <section class="hero">
+    <div class="hero-badge">🌍 Free Youth Education Platform</div>
+    <h1 class="fade-up">Your Future Starts <span class="accent">Today</span><br>Stay in School, Stay Strong</h1>
+    <p class="fade-up fade-up-d1">We help kids and teenagers make smart choices, avoid danger, and build the bright future they deserve.</p>
+    <div class="hero-btns fade-up fade-up-d2">
+      <a class="btn btn-white" href="#" onclick="showPage('videos')">🎥 Watch Videos</a>
+      <a class="btn btn-outline" href="#" onclick="showPage('kidszone')">📄 Download Free PDFs</a>
+    </div>
+    <div class="hero-stats fade-up fade-up-d3">
+      <div class="stat"><strong>50K+</strong><span>Young People Reached</span></div>
+      <div class="stat"><strong>120+</strong><span>Free Resources</span></div>
+      <div class="stat"><strong>30+</strong><span>Countries</span></div>
+      <div class="stat"><strong>100%</strong><span>Free Always</span></div>
+    </div>
+  </section>
+
+  <!-- WHY THIS MATTERS -->
+  <section class="section" style="background:#fff">
+    <div class="section-inner">
+      <div class="section-title">Why This <span class="hi">Matters</span></div>
+      <p class="section-subtitle">Every child deserves a chance. Understanding the risks is the first step toward a better path.</p>
+      <div class="cards-grid">
+        <div class="card blue">
+          <span class="card-icon">🎓</span>
+          <h3>School Dropouts</h3>
+          <p>Millions of young people leave school early each year, missing the skills and opportunities that education provides for a successful life.</p>
+        </div>
+        <div class="card orange">
+          <span class="card-icon">⚠️</span>
+          <h3>Crime Risks</h3>
+          <p>Young people who feel hopeless are more vulnerable to negative influences. Knowledge and guidance can protect them before it's too late.</p>
+        </div>
+        <div class="card green">
+          <span class="card-icon">💼</span>
+          <h3>Future Jobs</h3>
+          <p>Education opens doors to careers, financial stability, and independence. Every skill you learn today builds your tomorrow.</p>
+        </div>
+        <div class="card yellow">
+          <span class="card-icon">👨‍👩‍👧</span>
+          <h3>Family & Community</h3>
+          <p>Strong youth means strong families and communities. When kids thrive, everyone around them benefits and grows together.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATHS PREVIEW -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="illus-panel">
+        <div class="illus-text">
+          <div class="chip">📘 Education</div>
+          <h2>Knowledge Is Your Greatest Weapon</h2>
+          <p>School isn't just about grades — it's where you learn to think, solve problems, and discover who you are. Every lesson brings you closer to your dreams.</p>
+          <p>Whether you want to be a doctor, an engineer, an artist, or an entrepreneur — it all starts in the classroom.</p>
+          <a class="btn btn-blue" href="#" onclick="showPage('education')" style="margin-top:8px">Explore Education →</a>
+        </div>
+        <div class="illus-graphic blue-grad float">📚</div>
+      </div>
+      <div class="illus-panel">
+        <div class="illus-text">
+          <div class="chip orange">⚠️ Awareness</div>
+          <h2>Choose Your Path Wisely</h2>
+          <p>Life presents two paths every day. One leads to growth, respect, and opportunity. The other leads to regret. We give you the information you need to choose right.</p>
+          <p>Real stories from young people who faced these choices — and what made the difference.</p>
+          <a class="btn btn-green" href="#" onclick="showPage('awareness')" style="margin-top:8px">Read Stories →</a>
+        </div>
+        <div class="illus-graphic green-grad float" style="animation-delay:.5s">🌱</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLOGAN BAND -->
+  <div class="slogan-band">
+    <h2>🌟 "Choose Your Path Wisely"</h2>
+    <p>Every decision you make today shapes the person you will become tomorrow. Make it count.</p>
+  </div>
+
+  <!-- QUOTES -->
+  <section class="quotes-section">
+    <div class="section-inner">
+      <div class="section-title" style="text-align:center;margin-bottom:40px">Words That <span class="hi">Inspire</span></div>
+      <div class="quotes-grid">
+        <div class="quote-card">
+          <p class="quote-text">"Education is the most powerful weapon which you can use to change the world."</p>
+          <span class="quote-author">— Nelson Mandela</span>
+        </div>
+        <div class="quote-card" style="border-left-color:var(--green)">
+          <p class="quote-text">"The future belongs to those who believe in the beauty of their dreams."</p>
+          <span class="quote-author" style="color:var(--green)">— Eleanor Roosevelt</span>
+        </div>
+        <div class="quote-card" style="border-left-color:var(--yellow)">
+          <p class="quote-text">"It does not matter how slowly you go as long as you do not stop."</p>
+          <span class="quote-author" style="color:#F57F17">— Confucius</span>
+        </div>
+        <div class="quote-card" style="border-left-color:var(--purple-light)">
+          <p class="quote-text">"You are braver than you believe, stronger than you seem, and smarter than you think."</p>
+          <span class="quote-author" style="color:var(--purple)">— A.A. Milne</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIFE ADVICE -->
+  <section class="section" style="background:#fff">
+    <div class="section-inner">
+      <div class="section-title">Life <span class="hi">Advice</span> That Works</div>
+      <p class="section-subtitle">Simple truths that can change your life if you take them to heart.</p>
+      <div class="advice-list">
+        <div class="advice-item">
+          <div class="advice-num">1</div>
+          <p><strong>Show up every day.</strong> Half the battle in life is just being present — at school, at home, in relationships. Consistency beats talent every time.</p>
+        </div>
+        <div class="advice-item">
+          <div class="advice-num">2</div>
+          <p><strong>Choose your friends carefully.</strong> You become like the people around you. Surround yourself with people who lift you up, not pull you down.</p>
+        </div>
+        <div class="advice-item">
+          <div class="advice-num">3</div>
+          <p><strong>Think before you act.</strong> Ask yourself: "Will I be proud of this decision in 5 years?" If the answer is no, walk away.</p>
+        </div>
+        <div class="advice-item">
+          <div class="advice-num">4</div>
+          <p><strong>Respect yourself first.</strong> When you value yourself, others will too. Self-respect is the foundation of everything good in your life.</p>
+        </div>
+        <div class="advice-item">
+          <div class="advice-num">5</div>
+          <p><strong>Dreams need action.</strong> Wishing is not enough. Take one small step toward your goal every single day, and watch your life transform.</p>
+        </div>
+        <div class="advice-item">
+          <div class="advice-num">6</div>
+          <p><strong>It's okay to ask for help.</strong> Strength isn't doing everything alone. Talking to a trusted adult, teacher, or counselor is one of the smartest things you can do.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="slogan-band" style="background:linear-gradient(135deg,#1565C0,#0097A7)">
+    <h2>Ready to Build Your Future? 🚀</h2>
+    <p>Explore our resources, watch our videos, and download free tools — all designed just for you.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:28px">
+      <a class="btn btn-white" href="#" onclick="showPage('education')">📘 Start Learning</a>
+      <a class="btn btn-outline" href="#" onclick="showPage('contact')">📩 Contact Us</a>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ EDUCATION PAGE ═══════════════ -->
+<div id="page-education" class="page">
+  <section style="background:linear-gradient(135deg,#E3F2FD,#E8F5E9);padding:80px 24px 60px">
+    <div style="max-width:800px;margin:0 auto;text-align:center">
+      <div class="chip">📘 Education Hub</div>
+      <h1 style="font-family:'Baloo 2',cursive;font-size:clamp(2rem,5vw,3rem);font-weight:800;margin:16px 0">Why School <span style="color:var(--blue)">Changes Everything</span></h1>
+      <p style="color:var(--gray-500);font-size:1.1rem;line-height:1.8;max-width:600px;margin:0 auto">Education isn't just about sitting in a classroom — it's about opening doors to a world of possibilities. Let's explore why learning is the most important thing you can do right now.</p>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff">
+    <div class="section-inner">
+      <div class="illus-panel">
+        <div class="illus-text">
+          <div class="chip">For Kids (6–12)</div>
+          <h2>Learning Is an Adventure!</h2>
+          <p>Every time you learn something new — whether it's reading a book, solving a math problem, or discovering a science fact — your brain grows stronger. Think of school as a superpower factory!</p>
+          <p>🌈 Reading helps you imagine whole new worlds.<br>
+             🔢 Math helps you solve problems every day.<br>
+             🔬 Science helps you understand how things work.<br>
+             🎨 Art helps you express who you are.</p>
+        </div>
+        <div class="illus-graphic blue-grad float">🧒</div>
+      </div>
+      <div class="illus-panel">
+        <div class="illus-text">
+          <div class="chip green">For Teens (13–20)</div>
+          <h2>Your Skills Are Your Currency</h2>
+          <p>In today's world, the skills you build now determine the life you live later. Education gives you options — so you can choose your path instead of having it chosen for you.</p>
+          <p>Every certificate, diploma, and skill you earn is something no one can take away from you. It's yours forever.</p>
+        </div>
+        <div class="illus-graphic green-grad float" style="animation-delay:.5s">🧑‍💻</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS GRID -->
+  <section class="section" style="background:var(--gray-100)">
+    <div class="section-inner">
+      <div class="section-title">Skills That <span class="hi">Build Your Future</span></div>
+      <p class="section-subtitle">These are the skills employers, universities, and life itself will reward you for developing.</p>
+      <div class="skills-grid">
+        <div class="skill-pill"><div class="sp-icon">💻</div><h4>Digital Skills</h4><p>Coding, design, online tools</p></div>
+        <div class="skill-pill"><div class="sp-icon">📖</div><h4>Reading & Writing</h4><p>Communication for life</p></div>
+        <div class="skill-pill"><div class="sp-icon">🔢</div><h4>Mathematics</h4><p>Logic and problem-solving</p></div>
+        <div class="skill-pill"><div class="sp-icon">🗣️</div><h4>Languages</h4><p>Connect with the world</p></div>
+        <div class="skill-pill"><div class="sp-icon">🎨</div><h4>Creativity & Art</h4><p>Express and create value</p></div>
+        <div class="skill-pill"><div class="sp-icon">⚽</div><h4>Sports & Health</h4><p>Strong body, strong mind</p></div>
+        <div class="skill-pill"><div class="sp-icon">🤝</div><h4>Teamwork</h4><p>Work well with others</p></div>
+        <div class="skill-pill"><div class="sp-icon">🧠</div><h4>Critical Thinking</h4><p>Question and analyze</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDY TIPS -->
+  <section class="section" style="background:#fff">
+    <div class="section-inner">
+      <div class="section-title">Top <span class="hi">Study Tips</span></div>
+      <p class="section-subtitle">Simple habits that will make school much easier and more effective.</p>
+      <div class="tips-list">
+        <div class="tip">
+          <div class="tip-dot" style="background:#E3F2FD">⏰</div>
+          <div><strong>Set a daily study time</strong><p style="color:var(--gray-500);font-size:.9rem;margin-top:4px">Even 30 minutes at the same time daily builds powerful habits.</p></div>
+        </div>
+        <div class="tip">
+          <div class="tip-dot" style="background:#E8F5E9">📵</div>
+          <div><strong>Put your phone away</strong><p style="color:var(--gray-500);font-size:.9rem;margin-top:4px">Social media can wait. Your future cannot. Focus for short blocks.</p></div>
+        </div>
+        <div class="tip">
+          <div class="tip-dot" style="background:#FFF9C4">✏️</div>
+          <div><strong>Write it down</strong><p style="color:var(--gray-500);font-size:.9rem;margin-top:4px">Taking notes by hand boosts memory and understanding by 40%.</p></div>
+        </div>
+        <div class="tip">
+          <div class="tip-dot" style="background:#F3E5F5">🙋</div>
+          <div><strong>Ask questions</strong><p style="color:var(--gray-500);font-size:.9rem;margin-top:4px">There are no silly questions. Asking is how the smartest people learn.</p></div>
+        </div>
+        <div class="tip">
+          <div class="tip-dot" style="background:#FCE4EC">😴</div>
+          <div><strong>Sleep well</strong><p style="color:var(--gray-500);font-size:.9rem;margin-top:4px">Your brain stores memories during sleep. 8–10 hours is your secret weapon.</p></div>
+        </div>
+        <div class="tip">
+          <div class="tip-dot" style="background:#E0F7FA">🎯</div>
+          <div><strong>Set small goals</strong><p style="color:var(--gray-500);font-size:.9rem;margin-top:4px">Break big tasks into small steps. Celebrate each win, no matter how small.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ AWARENESS PAGE ═══════════════ -->
+<div id="page-awareness" class="page">
+  <section style="background:linear-gradient(135deg,#212121,#37474F);padding:80px 24px 60px;text-align:center;color:#fff">
+    <div class="chip" style="background:rgba(255,255,255,.15);color:#fff">⚠️ Awareness</div>
+    <h1 style="font-family:'Baloo 2',cursive;font-size:clamp(2rem,5vw,3rem);font-weight:800;margin:16px 0 12px">Know the <span style="color:#69F0AE">Dangers</span>. Choose the <span style="color:#69F0AE">Light</span>.</h1>
+    <p style="color:rgba(255,255,255,.7);max-width:600px;margin:0 auto;font-size:1.05rem;line-height:1.8">Understanding the consequences of the wrong path is not about fear — it's about giving you the power to choose better.</p>
+  </section>
+
+  <section class="section" style="background:#fff">
+    <div class="section-inner">
+      <div class="section-title">Two <span class="hi">Paths</span></div>
+      <p class="section-subtitle">Every day brings choices. See clearly where each path leads.</p>
+      <div class="path-compare">
+        <div class="path-card bad">
+          <div class="path-icon">🌑</div>
+          <h3>The Dangerous Path</h3>
+          <ul>
+            <li>Dropping out of school</li>
+            <li>Hanging out with the wrong crowd</li>
+            <li>Getting involved in crime</li>
+            <li>Losing trust of family</li>
+            <li>Criminal record that follows you forever</li>
+            <li>Limited job opportunities</li>
+            <li>Danger to yourself and others</li>
+            <li>A future full of regret</li>
+          </ul>
+        </div>
+        <div class="path-card good">
+          <div class="path-icon">🌟</div>
+          <h3>The Bright Path</h3>
+          <ul>
+            <li>Staying in school and graduating</li>
+            <li>Choosing positive, supportive friends</li>
+            <li>Staying away from illegal activities</li>
+            <li>Building trust with family</li>
+            <li>A clean record and bright reputation</li>
+            <li>Career and financial opportunities</li>
+            <li>Safety for yourself and loved ones</li>
+            <li>A future full of pride</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRIME CONSEQUENCES -->
+  <section class="section" style="background:var(--gray-100)">
+    <div class="section-inner">
+      <div class="section-title">Consequences of <span class="hi">Crime</span></div>
+      <p class="section-subtitle">These are real outcomes that affect real young people — and last a lifetime.</p>
+      <div class="cards-grid">
+        <div class="card" style="border-left:4px solid var(--red-soft)">
+          <span class="card-icon">⚖️</span>
+          <h3>Legal Consequences</h3>
+          <p>A criminal record can prevent you from getting jobs, renting apartments, traveling abroad, or attending university — for the rest of your life.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--orange)">
+          <span class="card-icon">💔</span>
+          <h3>Family Impact</h3>
+          <p>Your family suffers deeply. Parents, siblings, and loved ones carry the pain of your choices. Relationships may never fully recover.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--purple)">
+          <span class="card-icon">🧠</span>
+          <h3>Mental Health</h3>
+          <p>Crime environments expose you to trauma, violence, and stress that can cause lasting psychological damage, anxiety, and depression.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--gray-500)">
+          <span class="card-icon">🚪</span>
+          <h3>Lost Opportunities</h3>
+          <p>Every year in crime is a year not spent building skills, studying, or growing. Those years are gone forever — and opportunities don't wait.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section class="section" style="background:#fff">
+    <div class="section-inner">
+      <div class="section-title">Real-Life <span class="hi">Inspired Stories</span></div>
+      <p class="section-subtitle">These fictional stories reflect real situations young people face — and how choices make all the difference.</p>
+
+      <div class="story-card">
+        <span class="story-tag">⚠️ Warning Story</span>
+        <h4>Jamal's Choice – Age 15</h4>
+        <p>Jamal started skipping school to hang out with older kids in his neighborhood who seemed cool and had money. Within a year, he was arrested for shoplifting. He spent time in a juvenile facility, missed his exams, and had to watch his friends graduate without him. Today, Jamal says: "Those 'cool' kids aren't around anymore. That one year cost me five."</p>
+      </div>
+
+      <div class="story-card" style="border-left-color:var(--green)">
+        <span class="story-tag" style="background:var(--green)">✅ Success Story</span>
+        <h4>Amara's Turnaround – Age 17</h4>
+        <p>Amara was failing school and felt like giving up. A teacher noticed and introduced her to a mentorship program. She discovered she loved coding. Today at 22, Amara works as a junior developer and mentors young girls in her community. "Someone believed in me before I believed in myself," she says. "That changed everything."</p>
+      </div>
+
+      <div class="story-card" style="border-left-color:var(--blue)">
+        <span class="story-tag" style="background:var(--blue)">💪 Resilience Story</span>
+        <h4>Carlos Chose Sports – Age 14</h4>
+        <p>Growing up in a tough neighborhood, Carlos faced constant pressure to join gangs. He poured his energy into football instead. His discipline and teamwork earned him a sports scholarship. "The field saved my life," he says. "Every hour I practiced was an hour I wasn't on that corner."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DANGER SIGNS -->
+  <section class="section" style="background:var(--blue-pale)">
+    <div class="section-inner">
+      <div class="section-title">🚨 Warning Signs to Watch For</div>
+      <p class="section-subtitle">If you notice these signs in yourself or a friend — it's time to talk to someone you trust.</p>
+      <div class="tips-list">
+        <div class="tip" style="border-left:3px solid var(--red-soft)">
+          <div style="font-size:1.4rem">😶</div>
+          <div><strong>Withdrawing from family and friends</strong><p style="color:var(--gray-500);font-size:.9rem;margin-top:4px">Isolation can be a sign that something is wrong. Stay connected.</p></div>
+        </div>
+        <div class="tip" style="border-left:3px solid var(--orange)">
+          <div style="font-size:1.4rem">📉</div>
+          <div><strong>Grades dropping suddenly</strong><p style="color:var(--gray-500);font-size:.9rem;margin-top:4px">Academic decline can signal outside problems. Talk to a teacher.</p></div>
+        </div>
+        <div class="tip" style="border-left:3px solid var(--purple)">
+          <div style="font-size:1.4rem">🤐</div>
+          <div><strong>Secretive behavior</strong><p style="color:var(--gray-500);font-size:.9rem;margin-top:4px">Hiding where you go or who you talk to is a red flag.</p></div>
+        </div>
+        <div class="tip" style="border-left:3px solid var(--red-soft)">
+          <div style="font-size:1.4rem">💸</div>
+          <div><strong>Unexplained money or items</strong><p style="color:var(--gray-500);font-size:.9rem;margin-top:4px">If you can't explain where something came from, that's a problem.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ KIDS ZONE PAGE ═══════════════ -->
+<div id="page-kidszone" class="page">
+  <section style="background:linear-gradient(135deg,#FFF8E1,#FCE4EC);padding:80px 24px 60px;text-align:center">
+    <div class="chip purple">🎨 Kids Zone</div>
+    <h1 style="font-family:'Baloo 2',cursive;font-size:clamp(2rem,5vw,3rem);font-weight:800;margin:16px 0;color:var(--purple)">Fun Learning Zone! 🌈</h1>
+    <p style="color:var(--gray-500);max-width:500px;margin:0 auto;font-size:1.05rem;line-height:1.8">Coloring, letters, animals, and positive messages — all in one fun place! Download our free coloring PDFs!</p>
+  </section>
+
+  <!-- ALPHABET GRID -->
+  <section class="section kids-zone">
+    <div class="section-inner">
+      <div class="section-title" style="color:var(--purple)">🔤 Learn the <span style="color:var(--blue)">Alphabet!</span></div>
+      <p class="section-subtitle">Each letter has a fun animal friend and a positive message!</p>
+      <div class="alphabet-grid" id="alphabetGrid"></div>
+    </div>
+  </section>
+
+  <!-- PDF DOWNLOADS -->
+  <section class="section" style="background:#fff">
+    <div class="section-inner">
+      <div class="section-title">📥 Free <span class="hi">Downloads</span></div>
+      <p class="section-subtitle">Print these at home and have fun coloring! Share with friends and family too.</p>
+      <div class="pdf-downloads">
+        <div class="pdf-card">
+          <div class="pdf-icon">🦁</div>
+          <h4>Animal Alphabet Coloring Book</h4>
+          <p>26 pages — one animal for each letter, with positive words and messages.</p>
+          <a class="btn btn-blue" href="#" onclick="simulateDownload('Animal Alphabet Coloring Book')">📄 Download PDF</a>
+        </div>
+        <div class="pdf-card">
+          <div class="pdf-icon">⭐</div>
+          <h4>Positive Messages Coloring Pack</h4>
+          <p>Beautiful coloring pages with motivational quotes for kids.</p>
+          <a class="btn btn-green" href="#" onclick="simulateDownload('Positive Messages Coloring Pack')">📄 Download PDF</a>
+        </div>
+        <div class="pdf-card">
+          <div class="pdf-icon">🔢</div>
+          <h4>Numbers & Shapes Fun Book</h4>
+          <p>Learn numbers 1–20 with fun shapes and counting activities.</p>
+          <a class="btn btn-blue" href="#" onclick="simulateDownload('Numbers & Shapes Fun Book')">📄 Download PDF</a>
+        </div>
+        <div class="pdf-card">
+          <div class="pdf-icon">🌍</div>
+          <h4>My Future Dream Coloring Book</h4>
+          <p>Draw your dream job, your future home, and the person you want to become!</p>
+          <a class="btn btn-green" href="#" onclick="simulateDownload('My Future Dream Coloring Book')">📄 Download PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUN MESSAGES -->
+  <section class="section" style="background:linear-gradient(135deg,var(--blue-pale),var(--green-pale))">
+    <div class="section-inner">
+      <div class="section-title" style="text-align:center">💬 Messages for <span class="hi">Kids</span></div>
+      <div class="cards-grid" style="margin-top:32px">
+        <div class="card" style="text-align:center;background:linear-gradient(135deg,#FFF8E1,#FFFDE7)">
+          <span class="card-icon">⭐</span>
+          <h3 style="color:var(--orange)">You Are Amazing!</h3>
+          <p>You were born with gifts the world needs. Don't let anyone tell you otherwise. Keep learning, keep growing!</p>
+        </div>
+        <div class="card" style="text-align:center;background:linear-gradient(135deg,#E8F5E9,#C8E6C9)">
+          <span class="card-icon">🌱</span>
+          <h3 style="color:var(--green)">Every Day Is a New Start</h3>
+          <p>Made a mistake? That's okay! Every morning is a new chance to be the best version of yourself.</p>
+        </div>
+        <div class="card" style="text-align:center;background:linear-gradient(135deg,#E3F2FD,#BBDEFB)">
+          <span class="card-icon">🏆</span>
+          <h3 style="color:var(--blue)">You Can Do Hard Things</h3>
+          <p>When school gets tough, remember: hard things make you stronger. Keep going — you've got this!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ VIDEOS PAGE ═══════════════ -->
+<div id="page-videos" class="page">
+  <section style="background:linear-gradient(135deg,#0D47A1,#000);padding:80px 24px 60px;text-align:center;color:#fff">
+    <div class="chip" style="background:rgba(255,255,255,.15);color:#fff">🎥 Videos</div>
+    <h1 style="font-family:'Baloo 2',cursive;font-size:clamp(2rem,5vw,3rem);font-weight:800;margin:16px 0">Watch. Learn. <span style="color:#69F0AE">Be Inspired.</span></h1>
+    <p style="color:rgba(255,255,255,.7);max-width:600px;margin:0 auto;font-size:1.05rem;line-height:1.8">Short, powerful videos and motivational content — all designed to inspire young people to stay on the right path.</p>
+  </section>
+
+  <section class="section" style="background:#0a0a1a">
+    <div class="section-inner">
+      <div class="section-title" style="color:#fff">Featured <span style="color:#69F0AE">Videos</span></div>
+      <p style="color:rgba(255,255,255,.5);font-size:1rem;margin-bottom:32px">Connect your own YouTube or TikTok content by pasting embed codes below each placeholder.</p>
+      <div class="videos-grid">
+        <div class="video-embed">
+          <div class="video-placeholder" onclick="showVideoInfo('Why Staying in School Changes Your Life')">
+            <div class="video-play-btn">▶</div>
+            <h4>Why Staying in School Changes Your Life</h4>
+            <p>🎥 YouTube · 8 min</p>
+          </div>
+        </div>
+        <div class="video-embed">
+          <div class="video-placeholder" onclick="showVideoInfo('10 Things Successful Students Do Differently')">
+            <div class="video-play-btn">▶</div>
+            <h4>10 Things Successful Students Do Differently</h4>
+            <p>🎥 YouTube · 12 min</p>
+          </div>
+        </div>
+        <div class="video-embed">
+          <div class="video-placeholder" onclick="showVideoInfo('From the Streets to Success – Real Story')">
+            <div class="video-play-btn">▶</div>
+            <h4>From the Streets to Success – Real Story</h4>
+            <p>📱 TikTok · 3 min</p>
+          </div>
+        </div>
+        <div class="video-embed">
+          <div class="video-placeholder" onclick="showVideoInfo('Your Future Self Is Counting On You')">
+            <div class="video-play-btn">▶</div>
+            <h4>Your Future Self Is Counting On You</h4>
+            <p>🎥 YouTube · 6 min</p>
+          </div>
+        </div>
+        <div class="video-embed">
+          <div class="video-placeholder" onclick="showVideoInfo('How to Handle Peer Pressure Like a Pro')">
+            <div class="video-play-btn">▶</div>
+            <h4>How to Handle Peer Pressure Like a Pro</h4>
+            <p>📱 TikTok · 2 min</p>
+          </div>
+        </div>
+        <div class="video-embed">
+          <div class="video-placeholder" onclick="showVideoInfo('Building Good Habits as a Teenager')">
+            <div class="video-play-btn">▶</div>
+            <h4>Building Good Habits as a Teenager</h4>
+            <p>🎥 YouTube · 10 min</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO ADD -->
+  <section class="section" style="background:#fff">
+    <div class="section-inner">
+      <div class="section-title">📤 How to Add <span class="hi">Your Content</span></div>
+      <p class="section-subtitle">Want to submit a motivational video? We'd love to feature it!</p>
+      <div class="cards-grid">
+        <div class="card blue">
+          <span class="card-icon">📹</span>
+          <h3>Submit a YouTube Video</h3>
+          <p>Upload your motivational video to YouTube, copy the link, and send it to us via the Contact page. We'll review and feature it!</p>
+        </div>
+        <div class="card" style="border-top:4px solid #000">
+          <span class="card-icon">📱</span>
+          <h3>Submit a TikTok Clip</h3>
+          <p>Short TikTok clips with positive messages are welcome! Send us the link and we'll embed it on this page for thousands to see.</p>
+        </div>
+        <div class="card green">
+          <span class="card-icon">🌟</span>
+          <h3>Share Your Story</h3>
+          <p>Have a story of overcoming challenges? We want to hear it. Real stories inspire real change in young people just like you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ CONTACT PAGE ═══════════════ -->
+<div id="page-contact" class="page">
+  <section style="background:linear-gradient(135deg,var(--blue-pale),var(--green-pale));padding:80px 24px 60px">
+    <div style="max-width:800px;margin:0 auto;text-align:center">
+      <div class="chip">📩 Contact Us</div>
+      <h1 style="font-family:'Baloo 2',cursive;font-size:clamp(2rem,5vw,3rem);font-weight:800;margin:16px 0;color:var(--gray-900)">We're Here for <span style="color:var(--blue)">You</span></h1>
+      <p style="color:var(--gray-500);font-size:1.05rem;line-height:1.8;max-width:500px;margin:0 auto">Have a question? Want to share a story? Need help? Reach out — our team responds within 24 hours.</p>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff">
+    <div class="section-inner">
+      <div class="contact-wrap">
+        <div class="contact-form">
+          <h2 style="font-family:'Baloo 2',cursive;font-size:1.6rem;font-weight:800;margin-bottom:24px;color:var(--gray-900)">Send Us a Message</h2>
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" id="contactName" placeholder="e.g. Alex Johnson">
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="contactEmail" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label>I am a...</label>
+            <select id="contactRole">
+              <option value="">Select...</option>
+              <option>Student (6–12 years)</option>
+              <option>Teenager (13–20 years)</option>
+              <option>Parent / Guardian</option>
+              <option>Teacher / Educator</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Your Message *</label>
+            <textarea id="contactMsg" placeholder="Write your message here... We'd love to hear from you!"></textarea>
+          </div>
+          <button class="btn btn-blue" style="width:100%;justify-content:center;font-size:1rem" onclick="handleContact()">📩 Send Message</button>
+        </div>
+
+        <div>
+          <h2 style="font-family:'Baloo 2',cursive;font-size:1.6rem;font-weight:800;margin-bottom:24px;color:var(--gray-900)">Other Ways to Reach Us</h2>
+          <div class="contact-info">
+            <div class="ci-card">
+              <div class="ci-icon">📧</div>
+              <div><h4>Email Us</h4><p>hello@riseupyouth.org</p></div>
+            </div>
+            <div class="ci-card">
+              <div class="ci-icon">📱</div>
+              <div><h4>WhatsApp (Support)</h4><p>Available Mon–Fri, 9am–6pm</p></div>
+            </div>
+            <div class="ci-card">
+              <div class="ci-icon">🕐</div>
+              <div><h4>Response Time</h4><p>We reply within 24 hours</p></div>
+            </div>
+            <div class="ci-card">
+              <div class="ci-icon">🌍</div>
+              <div><h4>Global Community</h4><p>We serve youth in 30+ countries</p></div>
+            </div>
+          </div>
+
+          <h3 style="font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:700;margin:28px 0 16px;color:var(--gray-900)">Follow Us on Social Media</h3>
+          <div class="social-links">
+            <a href="#" class="social-link sl-yt">▶ YouTube</a>
+            <a href="#" class="social-link sl-tt">♪ TikTok</a>
+            <a href="#" class="social-link sl-fb">f Facebook</a>
+            <a href="#" class="social-link sl-ig">◉ Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Rise<em>Up</em> 🌟</div>
+  <p style="max-width:400px;margin:0 auto 24px">"Choose Your Path Wisely" — Empowering young people to build brighter futures through education and awareness.</p>
+  <div class="footer-links">
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('education')">Education</a>
+    <a href="#" onclick="showPage('awareness')">Awareness</a>
+    <a href="#" onclick="showPage('kidszone')">Kids Zone</a>
+    <a href="#" onclick="showPage('videos')">Videos</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+  </div>
+  <div class="copyright">© 2025 RiseUp Youth Platform · Free for All · Made with ❤️ for Future Generations</div>
+</footer>
+
+<script>
+// ── ALPHABET DATA ──
+const alphabet = [
+  {l:'A',e:'🍎',w:'Apple – Always try!'},
+  {l:'B',e:'🐻',w:'Bear – Be brave!'},
+  {l:'C',e:'🐱',w:'Cat – Care for others'},
+  {l:'D',e:'🦆',w:'Duck – Dream big!'},
+  {l:'E',e:'🐘',w:'Elephant – Effort wins!'},
+  {l:'F',e:'🐸',w:'Frog – Focus daily'},
+  {l:'G',e:'🦒',w:'Giraffe – Grow tall!'},
+  {l:'H',e:'🐹',w:'Hamster – Help others'},
+  {l:'I',e:'🦔',w:'Iguana – Imagine more'},
+  {l:'J',e:'🦘',w:'Jaguar – Just keep going'},
+  {l:'K',e:'🦘',w:'Kangaroo – Keep learning'},
+  {l:'L',e:'🦁',w:'Lion – Lead with kindness'},
+  {l:'M',e:'🐒',w:'Monkey – Make it happen'},
+  {l:'N',e:'🦤',w:'Nightingale – Never quit'},
+  {l:'O',e:'🦉',w:'Owl – Observe & learn'},
+  {l:'P',e:'🐼',w:'Panda – Practice daily'},
+  {l:'Q',e:'🦜',w:'Quetzal – Question things'},
+  {l:'R',e:'🐰',w:'Rabbit – Rise every day'},
+  {l:'S',e:'🐏',w:'Sheep – Stay strong!'},
+  {l:'T',e:'🐯',w:'Tiger – Trust yourself'},
+  {l:'U',e:'🦄',w:'Unicorn – Unique you!'},
+  {l:'V',e:'🦊',w:'Vixen – Value yourself'},
+  {l:'W',e:'🐺',w:'Wolf – Work together'},
+  {l:'X',e:'🦓',w:'Xolo – eXcel always!'},
+  {l:'Y',e:'🦙',w:'Yak – You can do it!'},
+  {l:'Z',e:'🦓',w:'Zebra – Zero excuses!'},
+];
+
+const colors = ['#E53935','#D81B60','#8E24AA','#3949AB','#1E88E5','#00ACC1','#43A047','#7CB342','#F9A825','#FB8C00','#F4511E','#6D4C41','#546E7A','#E53935','#8E24AA','#1E88E5','#43A047','#F9A825','#FB8C00','#3949AB','#00ACC1','#D81B60','#7CB342','#6D4C41','#1E88E5','#43A047'];
+
+const grid = document.getElementById('alphabetGrid');
+alphabet.forEach((item, i) => {
+  const card = document.createElement('div');
+  card.className = 'alpha-card';
+  card.innerHTML = `
+    <div class="letter" style="color:${colors[i]}">${item.l}</div>
+    <div class="animal">${item.e}</div>
+    <div class="word" style="color:${colors[i]}">${item.w}</div>
+  `;
+  grid.appendChild(card);
+});
+
+// ── PAGE NAVIGATION ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  document.getElementById('navLinks').classList.remove('open');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  return false;
+}
+
+// ── HAMBURGER ──
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── CONTACT ──
+function handleContact() {
+  const n = document.getElementById('contactName').value.trim();
+  const e = document.getElementById('contactEmail').value.trim();
+  const m = document.getElementById('contactMsg').value.trim();
+  if (!n || !e || !m) { showToast('⚠️ Please fill in all required fields'); return; }
+  if (!e.includes('@')) { showToast('⚠️ Please enter a valid email'); return; }
+  document.getElementById('contactName').value = '';
+  document.getElementById('contactEmail').value = '';
+  document.getElementById('contactMsg').value = '';
+  document.getElementById('contactRole').value = '';
+  showToast('✅ Message sent! We\'ll reply within 24 hours.');
+}
+
+// ── DOWNLOAD SIM ──
+function simulateDownload(name) {
+  showToast('📥 Downloading: ' + name);
+}
+
+// ── VIDEO INFO ──
+function showVideoInfo(title) {
+  showToast('▶ Playing: ' + title);
+}
+
+// ── Prevent default on links ──
+document.querySelectorAll('a[href="#"]').forEach(a => {
+  a.addEventListener('click', e => e.preventDefault());
+});
+</script>
+</body>
+</html>
